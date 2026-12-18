@@ -28,7 +28,7 @@ exports.register = async ({ name, email, password }) => {
   if (typeof password !== 'string' || password.length < 8) {
     throw new HttpError(400, 'Password must be at least 8 characters');
   }
-  const passwordHash = await bcrypt.hash(password, 10);
+  const passwordHash = await bcrypt.hash(password, 10); //to make it fast and not waste time 
   const user = await User.create({ name, email, passwordHash });
   return { id: user.id, name: user.name, email: user.email };
 };

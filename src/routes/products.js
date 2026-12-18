@@ -12,7 +12,8 @@ const found = (product) => {
   if (!product) throw new HttpError(404, 'Product not found');
   return product;
 };
-
+//Todo:refactor this bs database calls should not be in controller 
+//Add normal filters and search
 // GET /api/products?search=shirt&sort=-price&page=2&limit=10
 router.get('/', async (req, res) => {
   const page = Math.max(parseInt(req.query.page) || 1, 1);
