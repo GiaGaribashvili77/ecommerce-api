@@ -2,10 +2,12 @@
   "name": "ecommerce-api",
   "version": "1.0.0",
   "description": "E-commerce REST API with Express and MongoDB",
-  "main": "app.js",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "node --watch app.js"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "make-admin": "node scripts/make-admin.js"
   },
   "license": "ISC",
   "dependencies": {
@@ -13,6 +15,10 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.13.4"
+    "mongoose": "^9.13.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2"
   }
 }
